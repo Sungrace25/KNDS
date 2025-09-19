@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPTX 생성기: 대한민국 재난의료체계</title>
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs/dist/pptxgen.bundle.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+            flex-direction: column;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 2rem;
+        }
+        button {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>대한민국 재난의료체계(KDMS)</h1>
+    <button id="downloadBtn">프레젠테이션 다운로드</button>
+
+    <script>
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            let pptx = new PptxGenJS();
+
+            pptx.layout = 'LAYOUT_WIDE';
+
+            // --- 테마 색상 정의 ---
+            const- Colors = {
+                BACKGROUND: 'F8F9FA',
+                TEXT: '343A40',
+                PRIMARY: '0056B3',
+                ACCENT_RED: 'D92D20',
+                ACCENT_YELLOW: 'F2994A',
+                ACCENT_GREEN: '27AE60',
+                ACCENT_GRAY: '828282'
+            };
+
+            // --- 슬라이드 마스터 정의 (템플릿) ---
+            pptx.defineSlideMaster({
+                title: 'MASTER_SLIDE',
+                background: { color: Colors.BACKGROUND },
+                objects: [
+                    {
+                        rect: { x: 0, y: 5.3, w: '100%', h: 0.2, fill: { color: Colors.PRIMARY } }
+                    },
+                    {
+                        text: {
+                            text: '대한민국 재난의료체계(KDMS)',
+                            options: { x: 0.5, y: 5.4, w: '90%', fontFace: '맑은 고딕', fontSize: 10, color: 'FFFFFF' }
+                        }
+                    },
+                ],
+            });
+
+            // --- 1. 표지 슬라이드 ---
+            let slide1 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide1.background = { color: Colors.PRIMARY };
+            slide1.addText('대한민국 재난의료체계 (KDMS)', {
+                x: 1, y: 2, w: '80%', h: 1, fontSize: 40, fontFace: '맑은 고딕', bold: true, color: 'FFFFFF', align: 'center'
+            });
+            slide1.addText('전시 대비 및 국가 위기 대응 중심', {
+                x: 1, y: 3.2, w: '80%', h: 0.5, fontSize: 24, fontFace: '맑은 고딕', color: 'E0E0E0', align: 'center'
+            });
+
+            // --- 2. 다중 위협 환경 ---
+            let slide2 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide2.addText('대한민국의 다중 위협 환경', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+
+            slide2.addShape(pptx.shapes.RECTANGLE, { x: 0.7, y: 1.5, w: 2.8, h: 2.5, fill: { color: 'F1F3F5' }, line: { color: Colors.PRIMARY, width: 1 } });
+            slide2.addText('자연재해', { x: 0.7, y: 1.6, w: 2.8, align: 'center', bold: true, fontSize: 18 });
+            slide2.addText('🌪️', { x: 0.7, y: 2.1, w: 2.8, align: 'center', fontSize: 48 });
+            slide2.addText('태풍, 홍수, 지진 등\n지리적 특성으로 인한\n반복적인 위협', { x: 0.8, y: 3.0, w: 2.6, align: 'center', fontSize: 14 });
+
+            slide2.addShape(pptx.shapes.RECTANGLE, { x: 3.7, y: 1.5, w: 2.8, h: 2.5, fill: { color: 'F1F3F5' }, line: { color: Colors.PRIMARY, width: 1 } });
+            slide2.addText('사회재난', { x: 3.7, y: 1.6, w: 2.8, align: 'center', bold: true, fontSize: 18 });
+            slide2.addText('🏢', { x: 3.7, y: 2.1, w: 2.8, align: 'center', fontSize: 48 });
+            slide2.addText('산업 사고, 건물 붕괴 등\n주요 개혁을 이끈\n인적 재난의 역사', { x: 3.8, y: 3.0, w: 2.6, align: 'center', fontSize: 14 });
+
+            slide2.addShape(pptx.shapes.RECTANGLE, { x: 6.7, y: 1.5, w: 2.8, h: 2.5, fill: { color: 'F1F3F5' }, line: { color: Colors.PRIMARY, width: 1 } });
+            slide2.addText('전쟁 위협', { x: 6.7, y: 1.6, w: 2.8, align: 'center', bold: true, fontSize: 18 });
+            slide2.addText('💥', { x: 6.7, y: 2.1, w: 2.8, align: 'center', fontSize: 48 });
+            slide2.addText('고강도 분쟁 가능성,\n대규모 인명피해 대비\n필수', { x: 6.8, y: 3.0, w: 2.6, align: 'center', fontSize: 14 });
+            
+            // --- 3. KDMS의 발전 과정 ---
+            let slide3 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide3.addText('KDMS의 발전 과정: 비극을 통해 배운 교훈', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+
+            const timelineData = [
+                { year: '1990s', text: '재난의학 개념 도입\n(삼풍백화점 붕괴 등)' },
+                { year: '2000s', text: '중앙 지휘체계 구축\n(NEMA 설립)' },
+                { year: '2014년 이후', text: '대응 시스템 통합\n(세월호 참사)' },
+                { year: '2015년 이후', text: '의료 역량 확대\n(메르스 사태)' },
+                { year: '2022년 이후', text: '현장 대응 강화\n(이태원 참사)' }
+            ];
+
+            let startX = 0.8;
+            let timelineY = 2.5;
+            slide3.addShape(pptx.shapes.LINE, { x: 0.8, y: timelineY, w: 8.5, h: 0, line: { color: Colors.PRIMARY, width: 3 } });
+            
+            timelineData.forEach((item, index) => {
+                let currentX = startX + index * 1.8;
+                slide3.addShape(pptx.shapes.OVAL, { x: currentX - 0.15, y: timelineY - 0.15, w: 0.3, h: 0.3, fill: { color: Colors.PRIMARY } });
+                slide3.addText(item.year, { x: currentX - 0.5, y: timelineY - 0.8, w: 1, align: 'center', bold: true, fontSize: 16 });
+                slide3.addText(item.text, { x: currentX - 0.75, y: timelineY + 0.4, w: 1.5, align: 'center', fontSize: 14 });
+            });
+            
+            // --- 4. 핵심 구성 요소 ---
+            let slide4 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide4.addText('KDMS 핵심 구성 요소', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+            
+            slide4.addText('중앙응급의료센터 (NEMC)', { x: 1, y: 1.5, w: 8, bold: true, fontSize: 20, color: Colors.TEXT });
+            slide4.addText('보건복지부 산하 24/7 지휘통제 허브. 전국 재난 상황을 모니터링하고 모든 의료 자원 배치를 조정합니다.', { x: 1, y: 2.0, w: 8, fontSize: 16 });
+            
+            slide4.addText('재난의료지원팀 (DMAT)', { x: 1, y: 2.8, w: 8, bold: true, fontSize: 20, color: Colors.TEXT });
+            slide4.addText('재난 현장에 파견되는 의사, 간호사, 응급구조사로 구성된 이동식 팀. 현장에서 즉각적인 중증도 분류와 응급처치를 제공합니다.', { x: 1, y: 3.3, w: 8, fontSize: 16 });
+
+            slide4.addText('권역재난거점병원', { x: 1, y: 4.1, w: 8, bold: true, fontSize: 20, color: Colors.TEXT });
+            slide4.addText('강화된 수용 능력, 특수 장비, 훈련된 인력을 갖춘 전국 병원 네트워크. 대규모 사상자를 수용하고 치료합니다.', { x: 1, y: 4.6, w: 8, fontSize: 16 });
+
+            // --- 5. 현장 의료 대응: 중증도 분류 (START) ---
+            let slide5 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide5.addText('현장 의료 대응: 중증도 분류 (START 방식)', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+            
+            const triageData = [
+                { color: Colors.ACCENT_RED, title: '긴급 (Red)', desc: '생명이 위급한 중상자\n(최우선 이송 대상)' },
+                { color: Colors.ACCENT_YELLOW, title: '응급 (Yellow)', desc: '치료가 지연될 수 있는\n중상자' },
+                { color: Colors.ACCENT_GREEN, title: '비응급 (Green)', desc: '경미한 부상자\n("걸어다니는 부상자")' },
+                { color: Colors.ACCENT_GRAY, title: '사망/지연 (Black)', desc: '생존 가능성이 없는 환자' }
+            ];
+            
+            let cardX = 0.6;
+            triageData.forEach(data => {
+                slide5.addShape(pptx.shapes.RECTANGLE, { x: cardX, y: 2, w: 2.2, h: 2, fill: { color: data.color } });
+                slide5.addText(data.title, { x: cardX, y: 2.2, w: 2.2, align: 'center', bold: true, fontSize: 20, color: 'FFFFFF' });
+                slide5.addText(data.desc, { x: cardX, y: 3.0, w: 2.2, align: 'center', fontSize: 16, color: 'FFFFFF' });
+                cardX += 2.3;
+            });
+
+            // --- 6. 전시 시나리오: 예상 피해 규모 ---
+            let slide6 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide6.addText('전시 시나리오: 예상 피해 규모', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+            
+            let chartData1 = [{
+                name: "예상 사상자 (초기 72시간)",
+                labels: ["수도권 포격 시나리오"],
+                values: [300000]
+            }];
+
+            slide6.addChart(pptx.charts.BAR, chartData1, { 
+                x: 1.0, y: 1.5, w: 8, h: 3, 
+                barDir: 'col',
+                title: 'RAND 연구소 모델 기반 예상 사상자 수',
+                showTitle: true,
+                titleFontSize: 16,
+                showLegend: false,
+                catAxisLabelFontSize: 14,
+                valAxisLabelFontSize: 14,
+                valAxisMaxValue: 400000,
+                dataLabelFormatCode: '#,##0',
+                dataLabelFontSize: 12,
+                showValue: true
+            });
+            slide6.addText('수도권에 대한 대규모 포격 발생 시, 초기 며칠 내에 수십만 명의 사상자가 발생할 수 있음을 시사합니다.', {x: 1, y: 4.8, w: 8, h: 0.5, align: 'center'});
+
+            // --- 7. 화생방(CBRN) 대비 태세 ---
+            let slide7 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide7.addText('화생방(CBRN) 대비 태세', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+
+            let tableData = [
+                [{ text: '구분', options: { fill: 'EFEFEF', bold: true } }, { text: '주요 대비 내용', options: { fill: 'EFEFEF', bold: true } }],
+                [{ text: '화학 (C)', options: { bold: true, fill: 'FDF2F2' } }, '신경작용제 자동주사기 등 해독제 비축, 군/소방의 제독팀 운영'],
+                [{ text: '생물학 (B)', options: { bold: true, fill: 'F0FDF4' } }, '질병관리청 중심 감시, 천연두/탄저균 등 백신 및 항생제 비축'],
+                [{ text: '방사능/핵 (RN)', options: { bold: true, fill: 'EFF6FF' } }, '원자력의학원 중심 대응, 요오드화칼륨 배포, 특수 화상/외상 센터']
+            ];
+
+            slide7.addTable(tableData, {
+                x: 0.75, y: 1.5, w: '85%',
+                colW: [2, 7],
+                border: { pt: 1, color: 'CCCCCC' },
+                align: 'center',
+                fontSize: 16,
+                valign: 'middle'
+            });
+            
+            // --- 8. 민관군 협력: COVID-19 대응 사례 ---
+            let slide8 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide8.addText('민관군 협력: COVID-19 대응 사례', { x: 0.5, y: 0.5, w: '90%', fontSize: 28, bold: true, color: Colors.PRIMARY });
+            
+            let chartData2 = [{
+                name: "군 인력 지원 역할",
+                labels: ["의료 지원", "물류/수송", "역학 조사", "시설 운영"],
+                values: [80, 95, 75, 90]
+            }];
+
+            slide8.addChart(pptx.charts.BAR, chartData2, {
+                x: 1.0, y: 1.5, w: 8, h: 3, 
+                barDir: 'bar',
+                title: '코로나19 대응 시 군 지원 역할 기여도 (가상)',
+                showTitle: true,
+                titleFontSize: 16,
+                showLegend: false,
+                catAxisLabelFontSize: 14,
+                valAxisLabelFontSize: 14,
+                valAxisMaxValue: 100,
+                showValue: true
+            });
+             slide8.addText('팬데믹 상황에서 군은 민간 보건 시스템의 부담을 덜어주는 핵심적인 역할을 수행했습니다.', {x: 1, y: 4.8, w: 8, h: 0.5, align: 'center'});
+
+
+            // --- 9. 결론: 회복력 있는 국가 ---
+            let slide9 = pptx.addSlide({ masterName: 'MASTER_SLIDE' });
+            slide9.background = { color: '34495E' };
+
+            slide9.addText('결론: 회복력 있는 국가, 통합된 대응', {
+                x: 0.5, y: 1.5, w: '90%', align: 'center', fontSize: 36, bold: true, color: 'FFFFFF'
+            });
+            
+            slide9.addText(
+                '대한민국의 재난 대응 모델은 경험을 통해 다듬어졌으며,\n민관군 협력은 위기 시 모든 국가 자원을 효과적으로 활용하는 힘의 원천입니다.\n\n평화를 지향하되, 최악의 상황에 항상 대비합니다.',
+                { x: 1, y: 2.8, w: '80%', align: 'center', fontSize: 18, color: 'E0E0E0' }
+            );
+
+            // --- 파일 생성 및 다운로드 ---
+            pptx.writeFile({ fileName: 'KDMS_Presentation.pptx' });
+        });
+    </script>
+
+</body>
+</html>
